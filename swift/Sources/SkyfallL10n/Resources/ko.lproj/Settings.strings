@@ -1,14 +1,9 @@
 /* Settings */
 "about.again" = "다시 실행…";
 "about.again.label" = "초기 설정 다시 실행";
-"about.auto" = "자동으로 업데이트 확인";
-"about.auto.detail" = "시작할 때와 하루에 한 번 GitHub에서 새 버전을, Hugging Face에서 새 언어 모델을 확인합니다. 설치는 사용자가 선택할 때만 합니다.";
-"about.check" = "새 버전 확인";
-"about.checkNow" = "지금 확인";
 "about.onboarding" = "처음 설정하기";
 "about.onboarding.detail" = "모델, 권한, 연습 요청까지 첫 단계를 다시 진행합니다.";
 "about.setup" = "초기 설정";
-"about.updates" = "업데이트";
 "about.version" = "버전 %@";
 "actions.allowed" = "항상 허용된 앱";
 "actions.always" = "모든 앱에서 허용";
@@ -472,23 +467,7 @@
 "cursor.working" = "Skyfall이 작업하는 동안";
 
 /* Updates */
-"update.available" = "Skyfall %@ 사용 가능";
-"update.checking" = "업데이트 확인 중…";
-"update.checking.detail" = "GitHub에서 최신 버전을 확인합니다.";
-"update.close" = "닫기";
-"update.current" = "최신 버전입니다";
-"update.download" = "%@ 새 버전을 직접 다운로드할 수도 있습니다.";
-"update.failed" = "업데이트하지 못했습니다";
-"update.install" = "업데이트하고 다시 실행";
-"update.installing" = "Skyfall %@ 버전으로 업데이트하는 중…";
-"update.keep" = "%@ 설정과 모델은 그대로 유지됩니다.";
 "update.later" = "나중에";
-"update.ok" = "확인";
-"update.page" = "다운로드 페이지 열기";
-"update.restart" = "완료되면 Skyfall이 자동으로 다시 시작됩니다.";
-"update.version" = "현재 버전: %@.";
-"update.whatsNew" = "새로운 기능";
-"update.window" = "Skyfall 업데이트";
 
 /* GlobalHotKey */
 "off" = "끔";

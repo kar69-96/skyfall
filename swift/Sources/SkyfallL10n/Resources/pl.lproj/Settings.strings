@@ -1,14 +1,9 @@
 /* Settings */
 "about.again" = "Uruchom ponownie…";
 "about.again.label" = "Uruchom ponownie wprowadzenie";
-"about.auto" = "Automatycznie sprawdzaj uaktualnienia";
-"about.auto.detail" = "Po uruchomieniu i raz dziennie Skyfall pyta GitHub o nowszą wersję, a Hugging Face o nowszy model językowy. Instaluje je tylko za Twoją zgodą.";
-"about.check" = "Sprawdź, czy jest nowa wersja";
-"about.checkNow" = "Sprawdź teraz";
 "about.onboarding" = "Wprowadzenie";
 "about.onboarding.detail" = "Przejdź jeszcze raz pierwsze kroki: modele, uprawnienia i próbne polecenie.";
 "about.setup" = "Konfiguracja";
-"about.updates" = "Uaktualnienia";
 "about.version" = "Wersja %@";
 "actions.allowed" = "Zawsze dozwolone";
 "actions.always" = "Pozwalaj we wszystkich aplikacjach";
@@ -472,23 +467,7 @@
 "cursor.working" = "Gdy Skyfall pracuje";
 
 /* Updates */
-"update.available" = "Dostępny jest Skyfall %@";
-"update.checking" = "Sprawdzanie uaktualnień…";
-"update.checking.detail" = "Pytanie GitHub o najnowszą wersję.";
-"update.close" = "Zamknij";
-"update.current" = "Skyfall jest aktualny";
-"update.download" = "%@ Nową wersję możesz też pobrać samodzielnie.";
-"update.failed" = "Uaktualnienie nie powiodło się";
-"update.install" = "Uaktualnij i uruchom ponownie";
-"update.installing" = "Uaktualnianie do Skyfall %@…";
-"update.keep" = "%@ Ustawienia i modele pozostaną bez zmian.";
 "update.later" = "Później";
-"update.ok" = "OK";
-"update.page" = "Otwórz stronę pobierania";
-"update.restart" = "Po zakończeniu Skyfall uruchomi się ponownie sam.";
-"update.version" = "Masz wersję %@.";
-"update.whatsNew" = "Co nowego";
-"update.window" = "Uaktualnienie Skyfall";
 
 /* GlobalHotKey */
 "off" = "Wyłączony";

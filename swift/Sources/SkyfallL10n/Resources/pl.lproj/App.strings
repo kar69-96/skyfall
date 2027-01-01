@@ -4,8 +4,6 @@
 "menu.policy" = "Gdy Skyfall znajdzie czynność";
 "menu.history" = "Historia…";
 "menu.settings" = "Ustawienia…";
-"menu.checkUpdates" = "Sprawdź uaktualnienia…";
-"menu.updateTo" = "Uaktualnij do wersji %@…";
 "menu.newModel" = "Uaktualnij model do wersji %@…";
 "menu.working" = "Pracuje dla: %@";
 "menu.quit" = "Zakończ";

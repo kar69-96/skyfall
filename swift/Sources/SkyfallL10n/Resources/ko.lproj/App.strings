@@ -4,8 +4,6 @@
 "menu.policy" = "할 일을 찾았을 때";
 "menu.history" = "기록…";
 "menu.settings" = "설정…";
-"menu.checkUpdates" = "업데이트 확인…";
-"menu.updateTo" = "%@ 버전으로 업데이트…";
 "menu.newModel" = "모델을 %@ 버전으로 업데이트…";
 "menu.working" = "%@ 요청 작업 중";
 "menu.quit" = "종료";

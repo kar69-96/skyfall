@@ -1,14 +1,9 @@
 /* Settings */
 "about.again" = "Run Again…";
 "about.again.label" = "Run onboarding again";
-"about.auto" = "Check for updates automatically";
-"about.auto.detail" = "When it starts and once a day, Skyfall asks GitHub for a newer version and Hugging Face for a newer language model. It installs one only when you say so.";
-"about.check" = "Check for a new version";
-"about.checkNow" = "Check Now";
 "about.onboarding" = "Onboarding";
 "about.onboarding.detail" = "Go through the first steps again: models, permissions and a practice request.";
 "about.setup" = "Setup";
-"about.updates" = "Updates";
 "about.version" = "Version %@";
 "actions.allowed" = "Always allowed";
 "actions.always" = "Allow in all apps";
@@ -472,23 +467,7 @@
 "cursor.working" = "While Skyfall works";
 
 /* Updates */
-"update.available" = "Skyfall %@ is available";
-"update.checking" = "Checking for updates…";
-"update.checking.detail" = "Asking GitHub for the latest version.";
-"update.close" = "Close";
-"update.current" = "Skyfall is up to date";
-"update.download" = "%@ You can also download the new version yourself.";
-"update.failed" = "The update didn't work";
-"update.install" = "Update and Relaunch";
-"update.installing" = "Updating to Skyfall %@…";
-"update.keep" = "%@ Your settings and models stay as they are.";
 "update.later" = "Later";
-"update.ok" = "OK";
-"update.page" = "Open Download Page";
-"update.restart" = "Skyfall restarts by itself when it is done.";
-"update.version" = "You have %@.";
-"update.whatsNew" = "What's New";
-"update.window" = "Skyfall Update";
 
 /* GlobalHotKey */
 "off" = "Off";

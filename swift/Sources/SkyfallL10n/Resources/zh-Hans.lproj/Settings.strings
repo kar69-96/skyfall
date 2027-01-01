@@ -1,14 +1,9 @@
 /* Settings */
 "about.again" = "重新运行…";
 "about.again.label" = "重新运行入门引导";
-"about.auto" = "自动检查更新";
-"about.auto.detail" = "Skyfall 启动时会向 GitHub 检查新版本，并向 Hugging Face 检查新的语言模型，之后每天检查一次。只有你同意后才会安装。";
-"about.check" = "检查新版本";
-"about.checkNow" = "立即检查";
 "about.onboarding" = "入门引导";
 "about.onboarding.detail" = "重新完成初始步骤，设置模型、授予权限并练习一次请求。";
 "about.setup" = "初始设置";
-"about.updates" = "更新";
 "about.version" = "版本 %@";
 "actions.allowed" = "始终允许";
 "actions.always" = "允许在所有 App 中操作";
@@ -472,23 +467,7 @@
 "cursor.working" = "Skyfall 执行操作时";
 
 /* Updates */
-"update.available" = "Skyfall %@ 现已推出";
-"update.checking" = "正在检查更新…";
-"update.checking.detail" = "正在向 GitHub 查询最新版本。";
-"update.close" = "关闭";
-"update.current" = "Skyfall 已是最新版本";
-"update.download" = "%@你也可以手动下载新版本。";
-"update.failed" = "更新失败";
-"update.install" = "更新并重新启动";
-"update.installing" = "正在更新至 Skyfall %@…";
-"update.keep" = "%@你的设置和模型都会保留。";
 "update.later" = "稍后";
-"update.ok" = "好";
-"update.page" = "打开下载页面";
-"update.restart" = "更新完成后，Skyfall 会自动重新启动。";
-"update.version" = "当前版本为 %@。";
-"update.whatsNew" = "更新内容";
-"update.window" = "Skyfall 更新";
 
 /* GlobalHotKey */
 "off" = "关闭";
