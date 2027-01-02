@@ -169,6 +169,43 @@ final class FakeModel: Model, @unchecked Sendable {
         }
     }
 
+    /// A front app Skyfall has no Accessibility access to.
+    private final class RefusingProbe: LiveScreenProbe, @unchecked Sendable {
+        var notificationCount: Int { 0 }
+        var lastNotificationMs: Double? { nil }
+        var isLoading: Bool { false }
+        func watchPage(pid: pid_t) -> Bool { false }
+        func isFetchingPage(pid: pid_t) -> Bool { false }
+        func stopWaitingForPage(pid: pid_t) {}
+        func freshTree(frontPid: pid_t, excludePid: Int32?) throws -> [Element] {
+            throw AccessibilityAccess.Refusal(appName: "Ghostty")
+        }
+    }
+
+    private func runWithRefusedFrontApp(_ text: String) async throws -> [SessionEvent] {
+        let (session, driver) = makeSession()
+        driver.treeFileOverride = nil
+        driver.screenProbeOverride = RefusingProbe()
+        let collector = startCollecting(session)
+        driver.submitRequest(text, previewOnly: true)
+        try await collector.waitUntil(timeout: 30) { $0.lastResponse() != nil }
+        return collector.all
+    }
+
+    @Test("A front app Skyfall may not control still lets it open another app")
+    func opensAnotherAppFromARefusedFrontApp() async throws {
+        let events = try await runWithRefusedFrontApp("Open Notes")
+        #expect(events.lastResponse() == .completed)
+        #expect(events.contains { if case .proposedAction(let action) = $0 { action.kind == .open } else { false } })
+    }
+
+    @Test("A request that needs the refused front app says which app to allow")
+    func namesTheRefusedFrontApp() async throws {
+        let events = try await runWithRefusedFrontApp("Click Archive")
+        #expect(events.lastResponse() == .failed)
+        #expect(events.contains { if case .error(let message) = $0 { message.contains("no Accessibility access to Ghostty") } else { false } })
+    }
+
     @Test("A failed request is kept in the action log with its reason")
     func failedRequestIsLogged() async throws {
         let (session, driver) = makeSession()

@@ -2473,6 +2473,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if let next { submitRequest(next) }
     }
 
+    /// Whether a plan starts without the front app: it opens an app or a page,
+    /// and the next step walks whatever comes to the front.
+    static func actsWithoutFrontApp(_ actions: [PlannedAction]) -> Bool {
+        switch actions.first {
+        case .open?, .openURL?: true
+        default: false
+        }
+    }
+
     /// End a request as failed, and keep why in the local action log: a
     /// request that never acted leaves no other trace there.
     private func fail(_ active: ActiveRequest, _ message: String) {
@@ -2589,8 +2598,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
             // The tree: live AX walk (own panels excluded) or a fixture file.
             let elements: [Element]
+            // A front app Skyfall may not control still leaves requests that
+            // need nothing from it, such as opening another app.
+            var frontRefusal: AccessibilityAccess.Refusal?
             do {
                 elements = try requestTree(target: target, timings: &timings)
+            } catch let refusal as AccessibilityAccess.Refusal {
+                elements = []
+                frontRefusal = refusal
             } catch {
                 fail(active, "screen walk failed (\(error))")
                 return
@@ -2618,9 +2633,13 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                         answerProgress: answerProgress(for: active)
                     )
                 } catch {
-                    fail(active, "cascade failed (\(error))")
+                    fail(active, frontRefusal.map(String.init(describing:)) ?? "cascade failed (\(error))")
                     return
                 }
+            }
+            if let frontRefusal, !Self.actsWithoutFrontApp(decision.actions) {
+                fail(active, String(describing: frontRefusal))
+                return
             }
             frontAppNameForContext = frontApp?.name
         }
