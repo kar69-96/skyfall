@@ -208,6 +208,8 @@ final class LiveHarness: @unchecked Sendable {
         driver.playsAloud = { false }
         driver.treeFileOverride = tree
         driver.eventPosterOverride = poster
+        // The recording poster takes every event, as macOS does with leave to post them.
+        driver.postsEvents = { true }
         driver.eventTapOverride = tap
         driver.screenProbeOverride = probe
         driver.settleTimeoutMs = 400
