@@ -200,7 +200,7 @@ struct Bench: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "bench",
         abstract: "Everyday and speed benchmarks against the decision cascade",
-        subcommands: [BenchEveryday.self, BenchSpeed.self, BenchTasks.self, BenchSecondOpinion.self, BenchPointing.self]
+        subcommands: [BenchEveryday.self, BenchSpeed.self, BenchTasks.self, BenchSecondOpinion.self, BenchPointing.self, BenchAppPick.self]
     )
 }
 
@@ -327,6 +327,49 @@ struct BenchPointing: ParsableCommand {
             cases: resolveRelative(cases) ?? URL(fileURLWithPath: cases),
             images: resolveRelative(images) ?? URL(fileURLWithPath: images),
             model: model.map { URL(fileURLWithPath: $0) }, set: set, label: label,
+            out: out.map { URL(fileURLWithPath: $0) }, verbose: verbose
+        ))
+    }
+}
+
+struct BenchAppPick: ParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "app-pick",
+        abstract: "Grade which app the model picks for a request, live or from recorded replies"
+    )
+
+    @Option(name: .long, help: "Cases file (JSON), relative to the repo root or absolute.")
+    var cases = "bench/app-pick/cases.json"
+
+    @Option(name: .long, help: "dev (for tuning) or test (only reported).")
+    var split = "dev"
+
+    @Option(name: .long, help: "Grade the replies in this file instead of asking a model.")
+    var replay: String?
+
+    @Option(name: .long, help: "Another model file (default: the one in models/).")
+    var model: String?
+
+    @Option(name: .long, help: "Name of the model in the recording, such as 1.1.")
+    var label = "model"
+
+    @Option(name: .long, help: "Write the recorded replies here.")
+    var out: String?
+
+    @Flag(name: .long, help: "Print every case, not only the wrong ones.")
+    var verbose = false
+
+    func validate() throws {
+        if replay != nil, model != nil || out != nil {
+            throw ValidationError("--replay asks no model: leave out --model and --out")
+        }
+    }
+
+    func run() throws {
+        try benchAppPick(AppPickArgs(
+            cases: resolveRelative(cases) ?? URL(fileURLWithPath: cases), split: split,
+            replay: replay.map { resolveRelative($0) ?? URL(fileURLWithPath: $0) },
+            model: model.map { URL(fileURLWithPath: $0) }, label: label,
             out: out.map { URL(fileURLWithPath: $0) }, verbose: verbose
         ))
     }

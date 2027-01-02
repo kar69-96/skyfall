@@ -1,0 +1,148 @@
+{
+  "date" : "2027-01-01",
+  "label" : "1.0",
+  "machine" : "Apple M3 Pro, macOS 27.3.1, Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+  "replies" : [
+    {
+      "front" : "Xcode",
+      "id" : "dev-01",
+      "ms" : 1051,
+      "reply" : "Safari",
+      "request" : "search up weather in springfield in safari"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-02",
+      "ms" : 117,
+      "reply" : "Safari",
+      "request" : "look up chocolate cake recipes in safari"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-03",
+      "ms" : 94,
+      "reply" : "Safari",
+      "request" : "use safari to find a map of denver"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-04",
+      "ms" : 94,
+      "reply" : "Safari",
+      "request" : "google the weather in tokyo"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-05",
+      "ms" : 108,
+      "reply" : "Weather",
+      "request" : "check the weather in chicago"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-06",
+      "ms" : 97,
+      "reply" : "Weather",
+      "request" : "is it going to rain tomorrow"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-07",
+      "ms" : 112,
+      "reply" : "Notes",
+      "request" : "make a note about the weather on our trip"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-08",
+      "ms" : 94,
+      "reply" : "Notes",
+      "request" : "jot down hello world"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-09",
+      "ms" : 91,
+      "reply" : "Safari",
+      "request" : "write a note that says open safari at noon"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-10",
+      "ms" : 152,
+      "reply" : "Reminders",
+      "request" : "remind me to send mail to grandma"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-11",
+      "ms" : 134,
+      "reply" : "Reminders",
+      "request" : "remind me to buy milk tomorrow"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-12",
+      "ms" : 102,
+      "reply" : "Mail",
+      "request" : "email sam about the calendar invite"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-13",
+      "ms" : 103,
+      "reply" : "Messages",
+      "request" : "text priya that i'm running late"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-14",
+      "ms" : 104,
+      "reply" : "Calendar",
+      "request" : "put lunch with sam on friday at noon"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-15",
+      "ms" : 105,
+      "reply" : "Music",
+      "request" : "play some jazz"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-16",
+      "ms" : 116,
+      "reply" : "Maps",
+      "request" : "how do i get to the airport from here"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-17",
+      "ms" : 97,
+      "reply" : "Finder",
+      "request" : "find the tax pdf in my downloads"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-18",
+      "ms" : 128,
+      "reply" : "System Settings",
+      "request" : "turn on dark mode"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "dev-19",
+      "ms" : 87,
+      "reply" : "none",
+      "request" : "thanks, that's all"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "dev-20",
+      "ms" : 88,
+      "reply" : "none",
+      "request" : "never mind"
+    }
+  ],
+  "split" : "dev"
+}

@@ -220,6 +220,7 @@ skyfall bench everyday [--json] [--out PATH]
 skyfall bench speed --runs N --seed 1
 skyfall bench tasks [--split dev|test|heldout|fresh] [--only ID] [--after-another] [--verbose] [--out PATH]
 skyfall bench pointing [--set NAME] [--model PATH] [--label NAME] [--verbose] [--out PATH]
+skyfall bench app-pick [--split dev|test] [--replay PATH] [--model PATH] [--label NAME] [--verbose] [--out PATH]
 ```
 
 ## Decision cascade
@@ -536,6 +537,9 @@ Measurement only, preview mode, fixture AX trees under `bench/`:
   from four public datasets (`scripts/fetch_pointing.py`);
   [bench/pointing/README.md](bench/pointing/README.md) has the cases and the
   limits.
+- **`skyfall bench app-pick`** asks the model which app a request is meant for, and
+  grades the answer without opening anything. `--replay` grades kept replies without a
+  model; [bench/app-pick/README.md](bench/app-pick/README.md) has the details.
 - **`scripts/bench_compare.py`** renders [bench/results/RESULTS.md](bench/results/RESULTS.md)
   from those JSONs plus the baseline's published speed JSONs (a cloud-model
   desktop agent), with the clock and scenario differences spelled out.

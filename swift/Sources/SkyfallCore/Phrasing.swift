@@ -88,9 +88,18 @@ func appToOpen(in task: String, index: AppIndex = .shared) -> AppRef? {
 public func appNeeded(
     for task: String, frontApp: String?, model: any Model, index: AppIndex = .shared
 ) throws -> AppRef? {
-    let reply = try model.generate(appNeededPrompt(task: task, frontApp: frontApp), maxTokens: 24)
-        .trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
-    guard case .found(let app) = index.resolve(reply) else { return nil }
+    neededApp(inReply: try appNeededReply(for: task, frontApp: frontApp, model: model), index: index)
+}
+
+/// The model's own words for the app a request needs.
+func appNeededReply(for task: String, frontApp: String?, model: any Model) throws -> String {
+    try model.generate(appNeededPrompt(task: task, frontApp: frontApp), maxTokens: 24)
+}
+
+/// The app such a reply names; `nil` for none, or no single installed app.
+func neededApp(inReply reply: String, index: AppIndex) -> AppRef? {
+    let name = reply.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
+    guard case .found(let app) = index.resolve(name) else { return nil }
     return app
 }
 
