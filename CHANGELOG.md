@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Types with access to only some apps:** macOS refuses posted keystrokes to an app that
+  has Accessibility for only some apps, and Skyfall reported the typing as done. It now
+  writes into the focused field through Accessibility, and a step that can only be done
+  with a posted key or click fails saying so.
 - **Opens the app a request needs:** with an app in front that Skyfall may not control, a
   request opens the installed app it names, or else the one the model says it needs, and
   goes on there. An app Skyfall has no access to is named instead of opened.

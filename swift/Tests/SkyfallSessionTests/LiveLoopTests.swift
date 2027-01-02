@@ -205,6 +205,20 @@ import Testing
         expectNote(harness)
     }
 
+    @Test("Without leave to post events, typing is not posted and the step says why")
+    func typingWithoutLeaveToPostEvents() async throws {
+        let (harness, model) = try harness(payload: "hello")
+        model.picker = nil
+        model.decideQueue = [ModelDecision(index: 0, p: 0.97)]
+        model.shuffledQueue = [ModelDecision(index: 0, p: 0.97)]
+        harness.driver.postsEvents = { false }
+        harness.driver.elementPresser = { _ in true }
+        #expect(try await run(harness, "Create a note that says hello") != .completed)
+        #expect(texts(harness).isEmpty)
+        let typed = harness.log.entries().first { $0.action.hasPrefix("type") }
+        #expect(typed?.result.contains("did not let Skyfall send keystrokes") == true, "\(harness.log.entries())")
+    }
+
     private func expectNote(_ harness: LiveHarness) {
         let clicks = harness.poster.events.filter { $0.hasPrefix("mouseDown ") }
         #expect(clicks == ["mouseDown 140,110", "mouseDown 140,150"])

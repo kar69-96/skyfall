@@ -402,6 +402,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// Tests: pressing an element through Accessibility, and whether it is
     /// part of a web page, instead of asking the app.
     public var elementPresser: ((Element) -> Bool)?
+    /// Whether macOS lets Skyfall post keystrokes and clicks. Access to only
+    /// some apps covers Accessibility calls to them, not posted events;
+    /// replaced in tests.
+    public var postsEvents: () -> Bool = { CGPreflightPostEventAccess() }
     public var webAreaProvider: ((Element) -> Bool)?
     /// A screen image for the vision stage instead of a live capture.
     public var visionImageOverride: URL?
@@ -2949,6 +2953,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         return ok
     }
 
+    /// A step that needs a posted keystroke or click, which macOS refuses.
+    private static let eventsRefused = LivePostResult(
+        ok: false,
+        message: "macOS did not let Skyfall send keystrokes or clicks, and this step has no way through Accessibility."
+    )
+
     /// The message when the tap cannot be installed.
     static let liveTapUnavailableMessage =
         "Skyfall can't click or type yet: it needs Input Monitoring (System Settings › Privacy & Security) to notice when you take over."
@@ -4160,6 +4170,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 }
                 if pressed { return LivePostResult(ok: true, message: "pressed") }
             }
+            guard postsEvents() else { return Self.eventsRefused }
             guard await borrowMouse(active, while: goesOn) else { return .interrupted }
             if active.agent != nil, liveAX, !AXActions.isInView(element, pid: pid_t(pid)) { return Self.outOfView }
             if let refusal = coveredRefusal(point, pid: pid, element: element, agent: active.agent) { return refusal }
@@ -4174,11 +4185,13 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                     return LivePostResult(ok: true, message: "pressed")
                 }
             }
+            guard postsEvents() else { return Self.eventsRefused }
             guard await borrowMouse(active, while: goesOn) else { return .interrupted }
             if let refusal = coveredRefusal(point, pid: pid, element: nil, agent: active.agent) { return refusal }
             guard input.click(at: point, atOnce: active.agent != nil, while: goesOn) else { return .interrupted }
             return LivePostResult(ok: true, message: "clicked")
         case .press(let combo):
+            guard postsEvents() else { return Self.eventsRefused }
             input.press(combo)
             return LivePostResult(ok: true, message: "pressed")
         case .type(let text, let into):
@@ -4208,6 +4221,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             }
             if inserted { return LivePostResult(ok: true, message: "typed") }
             guard goesOn() else { return .interrupted }
+            guard postsEvents() else {
+                // Keystrokes would be dropped: write into the field that has
+                // the focus through Accessibility instead.
+                if liveAX, let focused = focusedControl(pid: pid_t(pid)),
+                    AXActions.insert(text, into: focused, pid: pid_t(pid)) {
+                    return LivePostResult(ok: true, message: "typed")
+                }
+                return Self.eventsRefused
+            }
             input.postText(text)
             return LivePostResult(ok: true, message: "typed")
         case .scroll(let direction, let amount, let at):
