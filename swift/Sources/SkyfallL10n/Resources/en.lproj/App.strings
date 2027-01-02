@@ -4,8 +4,6 @@
 "menu.policy" = "When Skyfall finds an action";
 "menu.history" = "History…";
 "menu.settings" = "Settings…";
-"menu.checkUpdates" = "Check for Updates…";
-"menu.updateTo" = "Update to %@…";
 "menu.newModel" = "Update Model to %@…";
 "menu.working" = "Working for %@";
 "menu.quit" = "Quit";

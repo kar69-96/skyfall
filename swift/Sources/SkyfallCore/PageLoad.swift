@@ -64,7 +64,7 @@ public final class PageLoadWatch: @unchecked Sendable {
     }
 
     private func buttonName(_ pid: pid_t) -> String? {
-        guard pid > 0, AXIsProcessTrusted() else { return nil }
+        guard pid > 0, AccessibilityAccess.isGranted(pid: pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
         guard let window = axCopyAttribute(app, "AXFocusedWindow").0.flatMap(axElement(of:))

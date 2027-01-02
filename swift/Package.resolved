@@ -1,15 +1,6 @@
 {
-  "originHash" : "2a3fa2b5515af850f2eda3960a408b80fab3c1cc59e75bed7e90851214984849",
+  "originHash" : "6ad304b18adb3460325319c218cc03653e83aee245900162c41c55e16a87db6f",
   "pins" : [
-    {
-      "identity" : "appupdater",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/mxcl/AppUpdater",
-      "state" : {
-        "revision" : "c274ab3f9a9770e183b7eaed6e82846b85cf8dc8",
-        "version" : "4.2.2"
-      }
-    },
     {
       "identity" : "swift-aec3",
       "kind" : "remoteSourceControl",
@@ -26,15 +17,6 @@
       "state" : {
         "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
         "version" : "1.8.2"
-      }
-    },
-    {
-      "identity" : "version",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/mxcl/Version",
-      "state" : {
-        "revision" : "1e7e6f818221788f7eaaefb677343ce4d8f4f5e2",
-        "version" : "2.2.4"
       }
     }
   ],

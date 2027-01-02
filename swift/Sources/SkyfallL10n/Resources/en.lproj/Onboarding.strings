@@ -113,7 +113,7 @@
 "permissions.title" = "Grant access";
 "permissions.detail" = "Skyfall needs Accessibility and Screen Recording to read your screen. The microphone is optional: you can type requests instead.";
 "permissions.accessibility" = "Accessibility";
-"permissions.accessibility.split" = "In System & App Protection Override, click + and choose Skyfall. If macOS asks how much access to give, choose Override System Protections. Then click OK next to every item and Allow. Access to only some apps is not enough.";
+"permissions.accessibility.split" = "In System & App Protection Override, click + and choose Skyfall. When macOS asks how much access to give, choose only the apps Skyfall may control, or Override System Protections for every app. Add more apps there later; Skyfall says when an app is missing.";
 "permissions.accessibility.standard" = "macOS lists this as Device Control and Data Access. Turn on Skyfall there. If it is missing, click + and add Skyfall.app; if it is on but not detected, remove it with − and add it again.";
 "permissions.screen" = "Screen Recording";
 "permissions.screen.steps" = "Turn on Skyfall in Screen & System Audio Recording (if it is missing, click + and add Skyfall.app), then relaunch.";

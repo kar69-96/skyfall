@@ -3,7 +3,7 @@ import Foundation
 import SkyfallCore
 
 // ---------------------------------------------------------------------------
-// ModelUpdater — a newer language model: looked for once a day, downloaded
+// ModelUpdater — a newer language model: looked for only when asked, downloaded
 // when the person says so, tried, and put in place of the old one. Skyfall
 // goes on with the old model until then, and keeps it if anything fails.
 // ---------------------------------------------------------------------------
@@ -38,7 +38,6 @@ public final class ModelUpdater: ObservableObject {
     private let feed: ModelFeed?
     private let space: any VolumeSpaceProviding
     private let test: @Sendable (URL) throws -> Void
-    private var checks: Task<Void, Never>?
     private var isChecking = false
 
     init(
@@ -58,22 +57,6 @@ public final class ModelUpdater: ObservableObject {
     }
 
     // MARK: Checking
-
-    /// Soon after launch, then once a day, while the setting is on.
-    public func startAutomaticChecks(isOn: @escaping @MainActor () -> Bool) {
-        guard feed != nil, checks == nil else { return }
-        checks = Task { [weak self] in
-            var last: Date?
-            try? await Task.sleep(for: .seconds(20))
-            while !Task.isCancelled {
-                if isOn(), last.map({ Date().timeIntervalSince($0) >= 24 * 3600 }) ?? true {
-                    last = Date()
-                    await self?.check()
-                }
-                try? await Task.sleep(for: .seconds(900))
-            }
-        }
-    }
 
     /// Being offline, or a list that is not ours, is nothing to tell anybody.
     public func check() async {

@@ -226,7 +226,6 @@ final class SettingsController {
     var onCursorChange: ((CursorLook) -> Void)?
     var onPointingChange: ((PointingSettings) -> Void)?
     var onAgentsChange: ((AgentSettings) -> Void)?
-    var onCheckForUpdates: (() -> Void)?
     var onActivationChange: ((VoiceActivation) -> Void)?
     var onTypeShortcutChange: ((TypeShortcut) -> Void)?
     var onVoiceEngineChange: ((VoiceEngineKind) -> Void)?
@@ -383,11 +382,6 @@ final class SettingsController {
                 LiveSettings().unblockApp(bundleId: bundleId)
                 self?.refresh()
             },
-            checksForUpdates: Binding(get: { UpdateModel.checksAutomatically }, set: {
-                UpdateModel.checksAutomatically = $0
-                self.refresh()
-            }),
-            onCheckForUpdates: { [weak self] in self?.onCheckForUpdates?() },
             activation: Binding(get: { self.activation }, set: {
                 self.activation = $0
                 self.onActivationChange?($0)
@@ -477,8 +471,6 @@ private struct SettingsPane: View {
     let blockedApps: [String: String]
     let onBlockApp: (String, String) -> Void
     let onUnblockApp: (String) -> Void
-    @Binding var checksForUpdates: Bool
-    let onCheckForUpdates: () -> Void
     @Binding var activation: VoiceActivation
     @Binding var wakesOnNameAlone: Bool
     @Binding var staysAwakeSeconds: Double
@@ -801,19 +793,10 @@ private struct SettingsPane: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l10n.string("app.name", table: .settings)).font(.title2.weight(.semibold))
-                    if let version = UpdateModel.installedVersion {
+                    if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
                         Text(l10n.format("about.version", table: .settings, version)).foregroundStyle(.secondary)
                     }
                 }
-            }
-        }
-        Section(l10n.string("about.updates", table: .settings)) {
-            Toggle(isOn: $checksForUpdates) {
-                Text(l10n.string("about.auto", table: .settings))
-                Text(l10n.string("about.auto.detail", table: .settings))
-            }
-            LabeledContent(l10n.string("about.check", table: .settings)) {
-                Button(l10n.string("about.checkNow", table: .settings)) { onCheckForUpdates() }
             }
         }
         if let library {

@@ -10,7 +10,7 @@ import SkyfallL10n
 // Permissions — the three grants Skyfall needs, checked live so the step's
 // checkmarks update as the user flips them in System Settings.
 //
-//   Accessibility    required (control the machine)
+//   Accessibility    required (control every app, or the apps the user picks)
 //   Screen Recording required (see the screen)
 //   Microphone       optional (voice requests)
 //
@@ -37,7 +37,7 @@ public final class Permissions: @unchecked Sendable {
 
     public func snapshot() -> PermissionSnapshot {
         PermissionSnapshot(
-            accessibility: AccessibilityAccess.isGrantedForAllApps(),
+            accessibility: AccessibilityAccess.isGrantedForAnyApp(),
             screenRecording: CGPreflightScreenCaptureAccess(),
             microphone: AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
         )
@@ -69,8 +69,8 @@ public final class Permissions: @unchecked Sendable {
     var dialogPollInterval: Duration = .milliseconds(200)
     /// Short on 27.3, where no dialog is expected and the click should answer.
     var dialogPolls = AccessibilityAccess.isSplit ? 2 : 10
-    var isAccessibilityTrusted: () -> Bool = { AccessibilityAccess.isGrantedForAllApps() }
-    var promptForAccessibility: () -> Void = { AccessibilityAccess.requestForAllApps() }
+    var isAccessibilityTrusted: () -> Bool = { AccessibilityAccess.isGrantedForAnyApp() }
+    var promptForAccessibility: () -> Void = { AccessibilityAccess.request() }
     /// The dialog belongs to a system helper; window owner names are readable
     /// without any permission.
     var isAccessibilityDialogVisible: () -> Bool = {

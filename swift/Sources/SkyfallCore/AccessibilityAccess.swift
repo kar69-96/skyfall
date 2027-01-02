@@ -1,9 +1,12 @@
+import AppKit
 import ApplicationServices
 import Foundation
 
 /// Accessibility access as macOS 27.3 grants it: to every app ("System & App
-/// Protection Override") or only to the apps the user picks.
-/// `AXIsProcessTrusted()` is true for either, so it cannot say that setup is done.
+/// Protection Override") or only to the apps the user picks. Either is enough:
+/// Skyfall reads and controls the apps it has access to, and says so for the
+/// others. `AXIsProcessTrusted()` is true for either, so it cannot say whether
+/// one app is allowed.
 public enum AccessibilityAccess {
     /// macOS 27.3 split the permission and renamed its pane.
     public static var isSplit: Bool {
@@ -11,25 +14,64 @@ public enum AccessibilityAccess {
         return false
     }
 
-    /// The pane that grants access to every app, as this macOS names it.
+    /// The pane that grants access, as this macOS names it.
     public static var paneName: String {
         isSplit ? "System & App Protection Override" : "Device Control and Data Access"
     }
 
-    /// Whether Skyfall may read and control every app.
-    public static func isGrantedForAllApps() -> Bool { check(prompt: false) }
+    /// Whether Skyfall has access to at least one app: what setup needs.
+    public static func isGrantedForAnyApp() -> Bool { AXIsProcessTrusted() }
 
-    /// Ask for access to every app. Up to 27.2 macOS shows its dialog; from
-    /// 27.3 it shows none to an app without Apple's assistive entitlement.
-    public static func requestForAllApps() { _ = check(prompt: true) }
+    /// Ask for access. Up to 27.2 macOS shows its dialog; from 27.3 it shows
+    /// none to an app without Apple's assistive entitlement.
+    public static func request() {
+        _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt" as CFString: true] as CFDictionary)
+    }
 
-    private static func check(prompt: Bool) -> Bool {
+    /// Whether Skyfall may read and control the app running as `pid`. Checked
+    /// before every call to that app: macOS 27.3 takes a refused call for a
+    /// permission request.
+    public static func isGranted(pid: pid_t) -> Bool {
+        isGranted(
+            bundleIdentifier: NSRunningApplication(processIdentifier: pid)?.bundleIdentifier,
+            allAppsTarget: isSplit ? systemConstant("kAXTrustedCheckTargetAllApplications") : nil,
+            anyApp: AXIsProcessTrusted, forTarget: isGranted(forTarget:)
+        )
+    }
+
+    /// The error for a walk of an app Skyfall has no access to.
+    public static func refusal(appName: String?) -> SkyfallError {
+        guard let appName else {
+            return SkyfallError("Accessibility permission required: System Settings > Privacy & Security > \(paneName)")
+        }
+        return SkyfallError(
+            "Skyfall has no Accessibility access to \(appName). Add \(appName) for Skyfall in System Settings > Privacy & Security > \(paneName)."
+        )
+    }
+
+    /// The decision, with the system's answers passed in. Without a target
+    /// for every app (before 27.3) access is all or nothing; from 27.3 access
+    /// to every app covers any app, and otherwise the app's bundle must be one
+    /// the user picked.
+    static func isGranted(
+        bundleIdentifier: String?, allAppsTarget: CFString?,
+        anyApp: () -> Bool, forTarget: (CFString) -> Bool
+    ) -> Bool {
+        guard anyApp() else { return false }
+        guard let allAppsTarget else { return true }
+        if forTarget(allAppsTarget) { return true }
+        guard let bundleIdentifier else { return false }
+        return forTarget(bundleIdentifier as CFString)
+    }
+
+    /// Whether access covers `target`: a bundle identifier, or the constant
+    /// for every app.
+    private static func isGranted(forTarget target: CFString) -> Bool {
         // The literal is the C constant kAXTrustedCheckOptionPrompt; importing
         // it as a var would trip Swift 6's shared-mutable-state check.
-        var options: [CFString: Any] = ["AXTrustedCheckOptionPrompt" as CFString: prompt]
-        if let target = systemConstant("kAXTrustedCheckOptionTargetBundleIdentifier"),
-            let allApps = systemConstant("kAXTrustedCheckTargetAllApplications") {
-            options[target] = allApps
+        var options: [CFString: Any] = ["AXTrustedCheckOptionPrompt" as CFString: false]
+        if let key = systemConstant("kAXTrustedCheckOptionTargetBundleIdentifier") {
+            options[key] = target
         }
         return AXIsProcessTrustedWithOptions(options as CFDictionary)
     }

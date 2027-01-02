@@ -16,7 +16,7 @@ public enum AXActions {
     /// Press a walked element. The element itself is addressed, so the cost
     /// does not depend on the size of the app.
     public static func press(_ element: Element, pid: pid_t) -> Bool {
-        guard AXIsProcessTrusted() else { return false }
+        guard AccessibilityAccess.isGranted(pid: pid) else { return false }
         guard let ref = element.ref else {
             return press(
                 at: CGPoint(x: element.center.x, y: element.center.y), pid: pid, label: element.label
@@ -34,7 +34,7 @@ public enum AXActions {
     /// Press the element under `point` whose label matches, when it supports
     /// AXPress (a vision target has no walked element).
     public static func press(at point: CGPoint, pid: pid_t, label: String?) -> Bool {
-        guard AXIsProcessTrusted() else { return false }
+        guard AccessibilityAccess.isGranted(pid: pid) else { return false }
         guard let hit = element(at: point, pid: pid, label: label) else { return false }
         return press(hit)
     }
@@ -61,7 +61,7 @@ public enum AXActions {
     /// Only the verified AX element can receive this action. Never send
     /// keystrokes to the focus or a click at the old coordinates.
     static func performRequiredControl(_ action: PlannedAction, pid: pid_t) -> Bool {
-        guard pid > 0, let target = action.targetElement, let ref = target.ref, AXIsProcessTrusted() else { return false }
+        guard pid > 0, let target = action.targetElement, let ref = target.ref, AccessibilityAccess.isGranted(pid: pid) else { return false }
         var owner: pid_t = 0
         guard AXUIElementGetPid(ref.element, &owner) == .success, owner == pid else { return false }
         switch action {
@@ -79,7 +79,7 @@ public enum AXActions {
     /// AXValue only on a non-secure field that is confirmed empty or has its
     /// entire value selected.
     public static func insert(_ text: String, into field: Element, pid: pid_t) -> Bool {
-        guard AXIsProcessTrusted() else { return false }
+        guard AccessibilityAccess.isGranted(pid: pid) else { return false }
         let found = field.ref?.element ?? element(
             at: CGPoint(x: field.center.x, y: field.center.y), pid: pid, label: field.label
         )
@@ -271,7 +271,7 @@ public enum AXActions {
     }
 
     private static func unminimize(pid: pid_t) {
-        guard AXIsProcessTrusted() else { return }
+        guard AccessibilityAccess.isGranted(pid: pid) else { return }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, messagingTimeout)
         var windows: CFTypeRef?

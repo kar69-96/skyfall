@@ -36,7 +36,7 @@ extension Element {
 /// belongs to the system. Empty when the menus cannot be read in time, or an
 /// item does not answer.
 public func closedMenuCommands(pid: pid_t) -> [Element] {
-    guard pid > 0, AXIsProcessTrusted() else { return [] }
+    guard pid > 0, AccessibilityAccess.isGranted(pid: pid) else { return [] }
     let app = AXUIElementCreateApplication(pid)
     AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
     guard let bar = axCopyAttribute(app, "AXMenuBar").0.flatMap(axElement(of:)),

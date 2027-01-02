@@ -29,6 +29,29 @@ private struct Space: VolumeSpaceProviding {
     func unreadable() async throws {
         await #expect(throws: ModelFeed.FeedError.unreadable) { try await newest(Data("<html>".utf8)) }
     }
+
+    @Test("The committed config gives the app no feed to ask the network for")
+    func committedConfigHasNoFeed() throws {
+        let repoRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent() // SkyfallOnboardingTests
+            .deletingLastPathComponent() // Tests
+            .deletingLastPathComponent() // swift
+            .deletingLastPathComponent() // repo root
+        let env = try String(contentsOf: repoRoot.appendingPathComponent("config/app.env"), encoding: .utf8)
+        let line = try #require(env.split(separator: "\n").first { $0.hasPrefix("MODEL_FEED_URL=") })
+        let address = String(line.dropFirst("MODEL_FEED_URL=".count))
+
+        // scripts/build_app.sh writes the address into Info.plist as is.
+        let bundle = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("feed.\(UUID().uuidString).bundle")
+        defer { try? FileManager.default.removeItem(at: bundle) }
+        let contents = bundle.appendingPathComponent("Contents")
+        try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+        let plist = try PropertyListSerialization.data(
+            fromPropertyList: ["CFBundleIdentifier": "feed.test", "SkyfallModelFeed": address], format: .xml, options: 0)
+        try plist.write(to: contents.appendingPathComponent("Info.plist"))
+
+        #expect(ModelFeed(bundle: try #require(Bundle(url: bundle))) == nil)
+    }
 }
 
 /// Folders as on a Mac: Skyfall/models with the old model, Skyfall/staging with the new.

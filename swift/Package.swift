@@ -18,8 +18,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0"),
-        // Replaces the installed app: exact, so a new version is read first.
-        .package(url: "https://github.com/mxcl/AppUpdater", exact: "4.2.2"),
         // Its arithmetic decides what is heard: exact, so a new version is measured first.
         .package(url: "https://github.com/PycKamil/swift-aec3", exact: "0.1.0"),
     ],
@@ -76,7 +74,6 @@ let package = Package(
         .target(name: "SkyfallSession", dependencies: ["SkyfallCore", "SkyfallVoice"]),
         .executableTarget(name: "SkyfallApp", dependencies: [
             "SkyfallSession", "SkyfallOnboarding", "SkyfallVoice", "SkyfallL10n",
-            .product(name: "AppUpdater", package: "AppUpdater"),
         ]),
         // Round 12: the test fixture app for live control (buttons, text
         // field, list, delete needing confirmation, undo stack). Never driven

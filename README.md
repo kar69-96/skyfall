@@ -105,7 +105,8 @@ a first-time user through:
    and disk-space checks.
 3. **Prepare** — first-run device compilation (~25 s cold, cached after).
 4. **Permissions** — Accessibility (tree walk; "System & App Protection
-   Override" from macOS 27.3), Screen Recording (capture,
+   Override" from macOS 27.3, for every app or only the apps you pick; an
+   app left out is named instead of walked), Screen Recording (capture,
    requested through ScreenCaptureKit) and an optional Microphone. A Screen
    Recording grant applies only to a new process, so the step offers a
    relaunch once it has been requested.
@@ -130,12 +131,9 @@ still read them. Voice picks when Skyfall listens (always, after "Hey Skyfall", 
 while ⌥Space is held), the microphone (with its level), whether to ignore sound from this Mac, the language
 for Apple SpeechAnalyzer, and the voice and speed of spoken replies. Privacy turns the action
 history off, limits how long it is kept, and clears it.
-It also has the update check: at launch and once a day Skyfall asks GitHub for a
-newer release, and installs it only after a click on Update and Relaunch. It asks Hugging
-Face for a newer language model too: a blue dot on the menu bar icon and Settings › Models
-offer it. Skyfall goes on with the old model while the new one downloads, tries the new one
-on this Mac, and only then deletes the old one. The same switch turns both checks off.
-During a request
+Skyfall never checks for updates by itself: it asks neither GitHub for a newer release
+nor Hugging Face for a newer language model. A new version comes from building the
+repository again. During a request
 the card has a Stop button, and Undo when the last action can be undone.
 
 While nothing goes on, the bar is folded to a small icon; it opens when Skyfall hears
@@ -192,7 +190,7 @@ Requirements: an Apple silicon Mac on macOS 27 or later (the Neural Engine
 runtime needs it), a Swift 6.4+ toolchain (Xcode 27+), **Accessibility**
 permission for your terminal (live tree walk) and **Screen Recording** for
 capture. The package dependencies are `swift-argument-parser` and
-[`AppUpdater`](https://github.com/mxcl/AppUpdater) (updates from GitHub releases).
+[`swift-aec3`](https://github.com/PycKamil/swift-aec3) (echo cancellation).
 
 ```sh
 cd swift
