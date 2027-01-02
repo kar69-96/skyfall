@@ -1,0 +1,148 @@
+{
+  "date" : "2027-01-01",
+  "label" : "1.1",
+  "machine" : "Apple M3 Pro, macOS 27.3.1, Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+  "replies" : [
+    {
+      "front" : "Terminal",
+      "id" : "test-01",
+      "ms" : 352,
+      "reply" : "Safari",
+      "request" : "pull up the forecast for boulder using safari"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-02",
+      "ms" : 77,
+      "reply" : "Safari",
+      "request" : "in safari search for apple music student discount"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-03",
+      "ms" : 83,
+      "reply" : "Safari",
+      "request" : "search the web for how to export notes"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-04",
+      "ms" : 87,
+      "reply" : "Safari",
+      "request" : "go to wikipedia and look up the history of maps"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-05",
+      "ms" : 77,
+      "reply" : "Weather",
+      "request" : "how cold is it outside"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-06",
+      "ms" : 76,
+      "reply" : "none",
+      "request" : "what's the weather like in denver this weekend"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-07",
+      "ms" : 84,
+      "reply" : "Safari",
+      "request" : "new note: check safari bookmarks"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-08",
+      "ms" : 93,
+      "reply" : "Notes",
+      "request" : "write down that the wifi password is on the fridge"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-09",
+      "ms" : 125,
+      "reply" : "Reminders",
+      "request" : "don't let me forget to call the dentist"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-10",
+      "ms" : 111,
+      "reply" : "Reminders",
+      "request" : "add update the calendar to my to do list"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-11",
+      "ms" : 82,
+      "reply" : "Mail",
+      "request" : "reply to the last email from the bank"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-12",
+      "ms" : 89,
+      "reply" : "Messages",
+      "request" : "send a message to mom with my weather plans"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-13",
+      "ms" : 82,
+      "reply" : "Calendar",
+      "request" : "what meetings do i have on monday"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-14",
+      "ms" : 85,
+      "reply" : "Calendar",
+      "request" : "move my 3 pm to thursday"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-15",
+      "ms" : 89,
+      "reply" : "Music",
+      "request" : "put on my workout playlist"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-16",
+      "ms" : 91,
+      "reply" : "Maps",
+      "request" : "directions to the nearest coffee shop in maps"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-17",
+      "ms" : 114,
+      "reply" : "Finder",
+      "request" : "show me my desktop folder"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-18",
+      "ms" : 90,
+      "reply" : "none",
+      "request" : "connect to my bluetooth headphones"
+    },
+    {
+      "front" : "Terminal",
+      "id" : "test-19",
+      "ms" : 77,
+      "reply" : "none",
+      "request" : "good morning"
+    },
+    {
+      "front" : "Xcode",
+      "id" : "test-20",
+      "ms" : 95,
+      "reply" : "none",
+      "request" : "forget it"
+    }
+  ],
+  "split" : "test"
+}

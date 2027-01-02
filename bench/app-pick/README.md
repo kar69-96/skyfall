@@ -19,10 +19,17 @@ on. Use `dev` to look at mistakes and to tune the prompt; only report `test`.
 
 ## Results
 
-Gemma 1.0, 2027-01-01: `dev` 19/20, `test` 14/20. The replies are in
-[app-pick-1.0-dev.json](../results/app-pick-1.0-dev.json) and
-[app-pick-1.0-test.json](../results/app-pick-1.0-test.json). With 20 cases a
-split, a difference of one or two is chance: compare two models case by case.
+Right answers, on an M3 Pro (2027-01-01):
+
+| split | cases | Gemma 1.0 | Gemma 1.1 |
+|---|---:|---:|---:|
+| `dev` | 20 | 19 | 16 |
+| `test` | 20 | 14 | 17 |
+
+1.1 gained three cases in `test` and lost three in `dev`: it more often says "none",
+which is right for small talk and wrong for questions about the weather. The replies
+are in `bench/results/app-pick-<model>-<split>.json`. With 20 cases a split, a
+difference of one or two is chance: compare two models case by case.
 
 ## Reading the numbers
 
