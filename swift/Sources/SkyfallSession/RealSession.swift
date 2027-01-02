@@ -2473,6 +2473,25 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if let next { submitRequest(next) }
     }
 
+    /// What to do about the app a request needs when the front app refuses.
+    enum NeededApp: Equatable {
+        case open(AppRef)
+        /// The app the request needs, which Skyfall may not control either.
+        case refused(String)
+    }
+
+    /// Whether Skyfall may control an app, by bundle identifier; replaced in tests.
+    var mayControl: (String) -> Bool = { AccessibilityAccess.isGranted(bundleIdentifier: $0) }
+
+    /// The app a request needs (one it names, or the model's pick), when it
+    /// is not the front app. `nil` when there is none.
+    private func appForRefusedFront(_ task: String, front: FrontAppInfo?) async -> NeededApp? {
+        guard let model = await readyModel(), let app = try? appNeeded(for: task, model: model),
+            app.bundleId != front?.bundleId
+        else { return nil }
+        return mayControl(app.bundleId) ? .open(app) : .refused(app.name)
+    }
+
     /// Whether a plan starts without the front app: it opens an app or a page,
     /// and the next step walks whatever comes to the front.
     static func actsWithoutFrontApp(_ actions: [PlannedAction]) -> Bool {
@@ -2625,6 +2644,20 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 decision = pointed
             } else if let choice = active.choice {
                 decision = decideChoice(choice, answer: active.info.text, elements: elements)
+            } else if frontRefusal != nil, let needed = await appForRefusedFront(active.info.text, front: frontApp) {
+                // The front app refuses: open the app the request needs and do
+                // the request there, or say that Skyfall may not control it.
+                switch needed {
+                case .refused(let name):
+                    fail(active, String(describing: AccessibilityAccess.Refusal(appName: name)))
+                    return
+                case .open(let app):
+                    decision = Decision(
+                        task: active.info.text, stage: .model,
+                        note: "continues: \(active.info.text)",
+                        actions: [.open(app: app)], continues: true
+                    )
+                }
             } else {
                 do {
                     decision = try await decide(

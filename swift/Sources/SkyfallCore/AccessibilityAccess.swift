@@ -32,8 +32,14 @@ public enum AccessibilityAccess {
     /// before every call to that app: macOS 27.3 takes a refused call for a
     /// permission request.
     public static func isGranted(pid: pid_t) -> Bool {
+        isGranted(bundleIdentifier: NSRunningApplication(processIdentifier: pid)?.bundleIdentifier)
+    }
+
+    /// Whether Skyfall may read and control the app with this bundle
+    /// identifier, running or not.
+    public static func isGranted(bundleIdentifier: String?) -> Bool {
         isGranted(
-            bundleIdentifier: NSRunningApplication(processIdentifier: pid)?.bundleIdentifier,
+            bundleIdentifier: bundleIdentifier,
             allAppsTarget: isSplit ? systemConstant("kAXTrustedCheckTargetAllApplications") : nil,
             anyApp: AXIsProcessTrusted, forTarget: isGranted(forTarget:)
         )

@@ -182,10 +182,13 @@ final class FakeModel: Model, @unchecked Sendable {
         }
     }
 
-    private func runWithRefusedFrontApp(_ text: String) async throws -> [SessionEvent] {
-        let (session, driver) = makeSession()
+    private func runWithRefusedFrontApp(
+        _ text: String, model: FakeModel? = nil, mayControl: Bool = true
+    ) async throws -> [SessionEvent] {
+        let (session, driver) = makeSession(model: model)
         driver.treeFileOverride = nil
         driver.screenProbeOverride = RefusingProbe()
+        driver.mayControl = { _ in mayControl }
         let collector = startCollecting(session)
         driver.submitRequest(text, previewOnly: true)
         try await collector.waitUntil(timeout: 30) { $0.lastResponse() != nil }
@@ -197,6 +200,24 @@ final class FakeModel: Model, @unchecked Sendable {
         let events = try await runWithRefusedFrontApp("Open Notes")
         #expect(events.lastResponse() == .completed)
         #expect(events.contains { if case .proposedAction(let action) = $0 { action.kind == .open } else { false } })
+    }
+
+    @Test("A refused front app opens the app the model says the request needs, to do it there")
+    func opensTheNeededAppFromARefusedFrontApp() async throws {
+        let model = FakeModel()
+        model.generateReply = "Notes"
+        let events = try await runWithRefusedFrontApp("Jot down that the meeting moved", model: model)
+        #expect(events.lastResponse() == .completed)
+        #expect(events.contains { if case .proposedAction(let action) = $0 { action.kind == .open && action.label == "Notes" } else { false } })
+    }
+
+    @Test("A needed app Skyfall may not control is named instead of opened")
+    func namesTheNeededAppItMayNotControl() async throws {
+        let model = FakeModel()
+        model.generateReply = "Notes"
+        let events = try await runWithRefusedFrontApp("Jot down that the meeting moved", model: model, mayControl: false)
+        #expect(events.lastResponse() == .failed)
+        #expect(events.contains { if case .error(let message) = $0 { message.contains("no Accessibility access to Notes") } else { false } })
     }
 
     @Test("A request that needs the refused front app says which app to allow")

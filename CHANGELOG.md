@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Opens the app a request needs:** with an app in front that Skyfall may not control, a
+  request opens the installed app it names, or else the one the model says it needs, and
+  goes on there. An app Skyfall has no access to is named instead of opened.
 - **Opens apps from any app:** with Accessibility for only some apps, a request made while
   an app Skyfall may not control is in front (such as Terminal) still opens the app it
   names and goes on there. A request that needs the front app says which app to allow.
