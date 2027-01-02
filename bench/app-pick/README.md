@@ -5,7 +5,7 @@ grades the answer. It is the one decision Skyfall makes when the app in front is
 one it may not control. Nothing is opened, clicked or typed.
 
 ```sh
-skyfall bench app-pick --label 1.1 --out replies.json   # ask the model, keep its replies
+skyfall bench app-pick --label 1.0 --out replies.json   # ask the model, keep its replies
 skyfall bench app-pick --replay replies.json            # grade kept replies, no model
 ```
 
@@ -19,9 +19,9 @@ on. Use `dev` to look at mistakes and to tune the prompt; only report `test`.
 
 ## Results
 
-Gemma 1.1, 2027-01-01: `dev` 19/20, `test` 14/20. The replies are in
-[app-pick-1.1-dev.json](../results/app-pick-1.1-dev.json) and
-[app-pick-1.1-test.json](../results/app-pick-1.1-test.json). With 20 cases a
+Gemma 1.0, 2027-01-01: `dev` 19/20, `test` 14/20. The replies are in
+[app-pick-1.0-dev.json](../results/app-pick-1.0-dev.json) and
+[app-pick-1.0-test.json](../results/app-pick-1.0-test.json). With 20 cases a
 split, a difference of one or two is chance: compare two models case by case.
 
 ## Reading the numbers
