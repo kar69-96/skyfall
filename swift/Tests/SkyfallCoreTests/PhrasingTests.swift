@@ -132,3 +132,15 @@ private func actArgs(_ task: String) -> ActArgs {
         #expect(!names.contains("SomeAgent"))
     }
 }
+
+@Suite struct AppNeededTests {
+    private let index = AppIndex(scanDirs: [], running: ["Notes", "Safari", "Figma"].map {
+        AppRef(bundleId: "com.fake.\($0)", name: $0, url: nil)
+    })
+
+    @Test func anInstalledAppTheRequestNamesComesFirst() throws {
+        #expect(appNamed(in: "can you sketch a box in Figma", index: index)?.name == "Figma")
+        #expect(appNamed(in: "make a note saying open Safari", index: index) == nil)
+        #expect(appNamed(in: "don't use Safari", index: index) == nil)
+    }
+}

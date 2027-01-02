@@ -61,11 +61,31 @@ func withoutPoliteEnding(_ text: String) -> String {
 /// ("I'd rather have Safari open"). `nil` when it names none or several, says
 /// not to, or is about closing.
 func appToOpen(in task: String, index: AppIndex = .shared) -> AppRef? {
-    let tokens = words(task)
-    let said = Set(tokens)
-    guard !said.isDisjoint(with: ["open", "launch", "start", "switch", "bring", "pull", "show", "go", "take", "get"]),
-        said.isDisjoint(with: ["not", "don", "dont", "never", "without", "close", "quit", "exit"])
+    let said = Set(words(task))
+    guard !said.isDisjoint(with: ["open", "launch", "start", "switch", "bring", "pull", "show", "go", "take", "get"])
     else { return nil }
+    return appNamed(in: task, index: index)
+}
+
+/// The app a request needs when the app in front cannot be used: an
+/// installed app it names, or else the one the model says to open. `nil` when
+/// neither resolves to exactly one installed app.
+public func appNeeded(for task: String, model: any Model, index: AppIndex = .shared) throws -> AppRef? {
+    if let app = appNamed(in: task, index: index) { return app }
+    let reply = try model.generate(routePrompt(.open, task: task, summary: ""), maxTokens: 24)
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+    guard case .found(let app) = index.resolve(reply) else { return nil }
+    return app
+}
+
+/// The one installed app a request names, wherever the name stands, before
+/// any text it quotes ("a note saying open Safari" names no app). `nil` when
+/// it names none or several, or says not to or to close.
+func appNamed(in task: String, index: AppIndex = .shared) -> AppRef? {
+    var tokens = words(task)
+    guard Set(tokens).isDisjoint(with: ["not", "don", "dont", "never", "without", "close", "quit", "exit"])
+    else { return nil }
+    if let quote = tokens.firstIndex(where: QUOTING_WORDS.contains) { tokens = Array(tokens[..<quote]) }
     var found: [AppRef] = []
     var start = 0
     while start < tokens.count {
