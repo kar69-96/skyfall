@@ -129,6 +129,23 @@ public func impliedApp(_ task: String) -> String? {
     return best?.app
 }
 
+/// The app a task names, whatever its first word: the leftmost app word
+/// before the text it quotes ("make a note saying check my mail" names
+/// Notes). For a request the front app cannot take, where any named app is a
+/// better start than none; `impliedApp` stays strict for the instant rules.
+public func namedApp(_ task: String) -> String? {
+    var tokens = appTokens(task)
+    if let quote = tokens.firstIndex(where: QUOTING_WORDS.contains) { tokens = Array(tokens[..<quote]) }
+    var best: (position: Int, app: String)?
+    for entry in APP_WORDS {
+        for word in entry.words {
+            guard let at = firstTokenRun(tokens, appTokens(word)) else { continue }
+            if best == nil || at < best!.position { best = (at, entry.app) }
+        }
+    }
+    return best?.app
+}
+
 /// True when a search verb is followed by a site indicator.
 public func browserSearchIntent(_ task: String) -> Bool {
     browserPattern(appTokens(task)) != nil

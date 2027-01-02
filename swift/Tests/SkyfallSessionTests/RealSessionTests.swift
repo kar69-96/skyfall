@@ -199,6 +199,24 @@ final class FakeModel: Model, @unchecked Sendable {
         #expect(events.contains { if case .proposedAction(let action) = $0 { action.kind == .open } else { false } })
     }
 
+    @Test("A refused front app opens the app the request implies, to do it there")
+    func opensTheImpliedAppFromARefusedFrontApp() async throws {
+        let events = try await runWithRefusedFrontApp("Make a new note saying hi")
+        #expect(events.lastResponse() == .completed)
+        #expect(events.contains { if case .proposedAction(let action) = $0 { action.kind == .open && action.label == "Notes" } else { false } })
+    }
+
+    @Test("Only an app the request implies, other than the front one, is opened")
+    func appToOpenNeedsAnotherImpliedApp() {
+        let index = AppIndex(scanDirs: [], running: ["Notes", "Ghostty"].map {
+            AppRef(bundleId: "com.fake.\($0)", name: $0, url: nil)
+        })
+        #expect(RealSession.appToOpen(for: "make a new note saying hi", frontBundleId: "com.fake.Ghostty", index: index)?.name == "Notes")
+        #expect(RealSession.appToOpen(for: "make a new note saying hi", frontBundleId: "com.fake.Notes", index: index) == nil)
+        #expect(RealSession.appToOpen(for: "can you make a note saying check my mail", frontBundleId: "com.fake.Ghostty", index: index)?.name == "Notes")
+        #expect(RealSession.appToOpen(for: "click Archive", frontBundleId: "com.fake.Ghostty", index: index) == nil)
+    }
+
     @Test("A request that needs the refused front app says which app to allow")
     func namesTheRefusedFrontApp() async throws {
         let events = try await runWithRefusedFrontApp("Click Archive")

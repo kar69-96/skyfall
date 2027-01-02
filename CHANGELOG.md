@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Opens the app a request names:** with an app in front that Skyfall may not control,
+  "make a new note saying hi" opens Notes and does it there, instead of failing on the
+  front app.
 - **Opens apps from any app:** with Accessibility for only some apps, a request made while
   an app Skyfall may not control is in front (such as Terminal) still opens the app it
   names and goes on there. A request that needs the front app says which app to allow.

@@ -2473,6 +2473,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if let next { submitRequest(next) }
     }
 
+    /// The app a request names ("make a note" names Notes), when it is not
+    /// the front app and resolves to exactly one app.
+    static func appToOpen(for task: String, frontBundleId: String?, index: AppIndex) -> AppRef? {
+        guard let named = namedApp(task), case .found(let app) = index.resolve(named),
+            app.bundleId != frontBundleId
+        else { return nil }
+        return app
+    }
+
     /// Whether a plan starts without the front app: it opens an app or a page,
     /// and the next step walks whatever comes to the front.
     static func actsWithoutFrontApp(_ actions: [PlannedAction]) -> Bool {
@@ -2625,6 +2634,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 decision = pointed
             } else if let choice = active.choice {
                 decision = decideChoice(choice, answer: active.info.text, elements: elements)
+            } else if frontRefusal != nil,
+                let app = Self.appToOpen(for: active.info.text, frontBundleId: frontApp?.bundleId, index: AppIndex.shared) {
+                // The front app refuses, but the request names another one:
+                // open it, and do the request there.
+                decision = Decision(
+                    task: active.info.text, stage: .rule,
+                    note: "continues: \(active.info.text)",
+                    actions: [.open(app: app)], continues: true
+                )
             } else {
                 do {
                     decision = try await decide(
