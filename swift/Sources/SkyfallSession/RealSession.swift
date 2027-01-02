@@ -4793,6 +4793,9 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 model: root.appendingPathComponent(SkyfallCore.LITERT_MODEL_FILENAME),
                 litertLib: nil, dispatchDir: nil
             )
+            // Spawning only starts the inference thread; the engine loads on
+            // the first call. Load it here, so a request finds it ready.
+            _ = try? loaded?.ensureReady()
             guard let self else { return }
             withLock { self.warmedModel = loaded; self.warmingModel = false }
         }
