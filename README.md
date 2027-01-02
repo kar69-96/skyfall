@@ -540,6 +540,9 @@ Measurement only, preview mode, fixture AX trees under `bench/`:
 - **`skyfall bench app-pick`** asks the model which app a request is meant for, and
   grades the answer without opening anything. `--replay` grades kept replies without a
   model; [bench/app-pick/README.md](bench/app-pick/README.md) has the details.
+- **`scripts/intent_eval.py`** has Claude judge whether the model's first action matches what
+  the person meant, and fails a model that got worse; see
+  [bench/intent/README.md](bench/intent/README.md).
 - **`scripts/bench_compare.py`** renders [bench/results/RESULTS.md](bench/results/RESULTS.md)
   from those JSONs plus the baseline's published speed JSONs (a cloud-model
   desktop agent), with the clock and scenario differences spelled out.
