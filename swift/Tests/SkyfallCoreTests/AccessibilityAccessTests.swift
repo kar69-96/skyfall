@@ -46,7 +46,7 @@ import Testing
     }
 
     @Test func theRefusalNamesTheAppAndThePane() {
-        let message = AccessibilityAccess.refusal(appName: "Notes").description
+        let message = AccessibilityAccess.Refusal(appName: "Notes").description
         #expect(message.contains("Notes"))
         #expect(message.contains(AccessibilityAccess.paneName))
     }

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Opens apps from any app:** with Accessibility for only some apps, a request made while
+  an app Skyfall may not control is in front (such as Terminal) still opens the app it
+  names and goes on there. A request that needs the front app says which app to allow.
 - **Failed requests in the action log:** a request that fails, such as one refused by an
   app Skyfall has no Accessibility access to, is now kept in
   `~/Library/Application Support/Skyfall/action-log.jsonl` with its reason, next to the

@@ -39,14 +39,20 @@ public enum AccessibilityAccess {
         )
     }
 
-    /// The error for a walk of an app Skyfall has no access to.
-    public static func refusal(appName: String?) -> SkyfallError {
-        guard let appName else {
-            return SkyfallError("Accessibility permission required: System Settings > Privacy & Security > \(paneName)")
+    /// The error for a walk without any Accessibility access.
+    public static var missing: SkyfallError {
+        SkyfallError("Accessibility permission required: System Settings > Privacy & Security > \(paneName)")
+    }
+
+    /// A walk of one app Skyfall has no access to, while others are allowed.
+    public struct Refusal: Error, CustomStringConvertible, Equatable {
+        public let appName: String
+
+        public init(appName: String) { self.appName = appName }
+
+        public var description: String {
+            "Skyfall has no Accessibility access to \(appName). Add \(appName) for Skyfall in System Settings > Privacy & Security > \(AccessibilityAccess.paneName)."
         }
-        return SkyfallError(
-            "Skyfall has no Accessibility access to \(appName). Add \(appName) for Skyfall in System Settings > Privacy & Security > \(paneName)."
-        )
     }
 
     /// The decision, with the system's answers passed in. Without a target

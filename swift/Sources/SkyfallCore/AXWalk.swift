@@ -540,7 +540,7 @@ private func frontmostApp() -> (name: String, pid: Int32)? {
 public func liveTree(excludePid: Int32? = nil, frontPid: pid_t? = nil) throws -> LiveTree {
     _ = axTimeoutOnce
     let started = DispatchTime.now().uptimeNanoseconds
-    guard AccessibilityAccess.isGrantedForAnyApp() else { throw AccessibilityAccess.refusal(appName: nil) }
+    guard AccessibilityAccess.isGrantedForAnyApp() else { throw AccessibilityAccess.missing }
     // NSWorkspace names the frontmost app without the system-wide element;
     // the system-wide focused application is the fallback.
     var front = frontmostApp()
@@ -581,8 +581,8 @@ public func liveTree(excludePid: Int32? = nil, frontPid: pid_t? = nil) throws ->
     // With access to only some apps, the others refuse every call.
     var walkedPid: pid_t = 0
     if AXUIElementGetPid(appRef, &walkedPid) == .success, !AccessibilityAccess.isGranted(pid: walkedPid) {
-        throw AccessibilityAccess.refusal(
-            appName: appName?.name ?? NSRunningApplication(processIdentifier: walkedPid)?.localizedName
+        throw AccessibilityAccess.Refusal(
+            appName: appName?.name ?? NSRunningApplication(processIdentifier: walkedPid)?.localizedName ?? "this app"
         )
     }
     AXUIElementSetMessagingTimeout(appRef, axMessagingTimeout)
