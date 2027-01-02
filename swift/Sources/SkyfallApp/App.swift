@@ -2219,7 +2219,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.models = controller
         if !autopilot { installModelUpdates(controller.modelUpdater) }
         if chooseInstalledSpeechEngine() { refreshVoice() }
-        if let step = controller.launchStep() { controller.show(startingAt: step) }
+        let step = controller.launchStep()
+        if let step { controller.show(startingAt: step) }
+        // Load the model now, so the first request does not wait for it. Setup
+        // up to its Prepare step downloads and warms the model itself.
+        if (step?.rawValue ?? Int.max) > OnboardingStep.prepare.rawValue {
+            (driver as? RealSession)?.warmModel()
+        }
     }
 
     /// Downloading a model does not choose it, and removing one does not
