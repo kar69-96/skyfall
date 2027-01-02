@@ -3,6 +3,7 @@ import ApplicationServices
 import CoreImage
 import Foundation
 import ScreenCaptureKit
+import SkyfallCore
 
 // ---------------------------------------------------------------------------
 // TargetReader — the target chip's content: frontmost app, focused window
@@ -95,7 +96,7 @@ public enum TargetReader {
 
     /// The focused (or first) window's title, e.g. "Desktop".
     static func windowTitle(pid: Int32) -> String? {
-        guard AXIsProcessTrusted() else { return nil }
+        guard AccessibilityAccess.isGranted(pid: pid) else { return nil }
         let appRef = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(appRef, AXActions.messagingTimeout)
         func title(of window: AXUIElement) -> String? {

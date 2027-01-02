@@ -113,7 +113,7 @@
 "permissions.title" = "Przyznaj dostęp";
 "permissions.detail" = "Aby odczytywać ekran, Skyfall potrzebuje uprawnień Dostępność i Nagrywanie ekranu. Mikrofon jest opcjonalny: polecenia możesz też wpisywać.";
 "permissions.accessibility" = "Dostępność";
-"permissions.accessibility.split" = "W panelu Obejście ochrony systemowej i aplikacji kliknij + i wybierz Skyfall. Jeśli macOS zapyta o zakres dostępu, wybierz Obejście ochrony systemowej. Następnie kliknij OK przy każdej pozycji i Pozwól. Dostęp tylko do niektórych aplikacji nie wystarczy.";
+"permissions.accessibility.split" = "W panelu Obejście ochrony systemowej i aplikacji kliknij + i wybierz Skyfall. Gdy macOS zapyta o zakres dostępu, wybierz tylko aplikacje, którymi Skyfall może sterować, albo Obejście ochrony systemowej dla wszystkich aplikacji. Kolejne aplikacje możesz dodać tam później; Skyfall powie, gdy jakiejś brakuje.";
 "permissions.accessibility.standard" = "W macOS ta pozycja nazywa się Sterowanie urządzeniami i dostęp do danych. Włącz tam Skyfall. Jeśli go brakuje, kliknij + i dodaj Skyfall.app; jeśli jest włączony, ale niewykryty, usuń go przyciskiem − i dodaj ponownie.";
 "permissions.screen" = "Nagrywanie ekranu";
 "permissions.screen.steps" = "Włącz Skyfall w panelu Nagrywanie ekranu i dźwięku systemowego (jeśli go brakuje, kliknij + i dodaj Skyfall.app), a potem uruchom go ponownie.";

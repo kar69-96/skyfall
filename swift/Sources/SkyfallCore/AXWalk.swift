@@ -357,7 +357,8 @@ private func dialogText(
 
 /// What the dialog in front says; nil when none is open.
 public func openDialogText(pid: pid_t? = nil) -> String? {
-    guard AXIsProcessTrusted(), let pid = pid ?? NSWorkspace.shared.frontmostApplication?.processIdentifier
+    guard let pid = pid ?? NSWorkspace.shared.frontmostApplication?.processIdentifier,
+        AccessibilityAccess.isGranted(pid: pid)
     else { return nil }
     let app = AXUIElementCreateApplication(pid)
     AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
@@ -539,9 +540,7 @@ private func frontmostApp() -> (name: String, pid: Int32)? {
 public func liveTree(excludePid: Int32? = nil, frontPid: pid_t? = nil) throws -> LiveTree {
     _ = axTimeoutOnce
     let started = DispatchTime.now().uptimeNanoseconds
-    guard AXIsProcessTrusted() else {
-        throw SkyfallError("Accessibility permission required: System Settings > Privacy & Security > \(AccessibilityAccess.paneName)")
-    }
+    guard AccessibilityAccess.isGrantedForAnyApp() else { throw AccessibilityAccess.refusal(appName: nil) }
     // NSWorkspace names the frontmost app without the system-wide element;
     // the system-wide focused application is the fallback.
     var front = frontmostApp()
@@ -578,6 +577,13 @@ public func liveTree(excludePid: Int32? = nil, frontPid: pid_t? = nil) throws ->
             }
         }
         appRef = focusedApp
+    }
+    // With access to only some apps, the others refuse every call.
+    var walkedPid: pid_t = 0
+    if AXUIElementGetPid(appRef, &walkedPid) == .success, !AccessibilityAccess.isGranted(pid: walkedPid) {
+        throw AccessibilityAccess.refusal(
+            appName: appName?.name ?? NSRunningApplication(processIdentifier: walkedPid)?.localizedName
+        )
     }
     AXUIElementSetMessagingTimeout(appRef, axMessagingTimeout)
 

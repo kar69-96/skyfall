@@ -155,9 +155,9 @@ public final class TreeFreshness: @unchecked Sendable {
     /// Register the observer for `pid`'s front app; re-points when the front
     /// app changes (multi-step live plans cross apps).
     private func observe(_ pid: pid_t) {
-        // Without the grant every call below is refused, and macOS 27.3 takes
-        // each one for a permission request.
-        guard pid > 0, AXIsProcessTrusted() else { return }
+        // Without access to the app every call below is refused, and macOS
+        // 27.3 takes each one for a permission request.
+        guard pid > 0, AccessibilityAccess.isGranted(pid: pid) else { return }
         // One re-point at a time: two overlapping calls must not both create
         // observers or leave a superseded one's source installed.
         observeLock.lock()

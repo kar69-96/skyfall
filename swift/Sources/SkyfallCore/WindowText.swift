@@ -150,7 +150,7 @@ private func unnamedField(_ ref: AXUIElement, role: String) -> Element? {
 /// The control that has the focus in `pid`, also when it has no name and the
 /// walk of the screen leaves it out.
 public func focusedControl(pid: pid_t) -> Element? {
-    guard AXIsProcessTrusted() else { return nil }
+    guard AccessibilityAccess.isGranted(pid: pid) else { return nil }
     let app = AXUIElementCreateApplication(pid)
     AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
     guard let ref = axCopyAttribute(app, kAXFocusedUIElementAttribute).0.flatMap(axElement(of:)) else { return nil }

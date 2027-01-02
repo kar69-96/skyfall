@@ -113,7 +113,7 @@
 "permissions.title" = "授予权限";
 "permissions.detail" = "Skyfall 需要“辅助功能”和“录屏”权限才能读取屏幕内容。麦克风权限可选，你也可以打字输入指令。";
 "permissions.accessibility" = "辅助功能";
-"permissions.accessibility.split" = "在“覆盖系统和 App 保护”中点按“+”并选择 Skyfall。如果 macOS 询问要授予哪些权限，请选择“覆盖系统保护”。点按每一项旁边的“好”，再点按“允许”。仅允许访问部分 App 无法完成设置。";
+"permissions.accessibility.split" = "在“覆盖系统和 App 保护”中点按“+”并选择 Skyfall。当 macOS 询问要授予多少权限时，可以只选择允许 Skyfall 控制的 App，也可以选择“覆盖系统保护”以允许所有 App。之后可在同一处添加更多 App；缺少某个 App 时 Skyfall 会提示。";
 "permissions.accessibility.standard" = "在 macOS 的“设备控制和数据访问”中打开 Skyfall 开关。如果列表中没有 Skyfall，请点按“+”添加 Skyfall.app。如果已打开开关但仍未检测到权限，请点按“−”移除 Skyfall，再重新添加。";
 "permissions.screen" = "录屏";
 "permissions.screen.steps" = "在“录屏与系统录音”中打开 Skyfall 开关，然后重新打开 Skyfall。如果列表中没有 Skyfall，请点按“+”添加 Skyfall.app。";

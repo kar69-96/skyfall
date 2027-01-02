@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Accessibility for only some apps:** on macOS 27.3 setup also accepts access to just the
+  apps you pick, not only Override System Protections. Skyfall controls those apps, and for
+  any other app says it has no access to it instead of trying.
 - **Connect T3 Code in Settings › Agents:** Skyfall detects T3 Code on this Mac and adds or
   removes its `mcpServers.skyfall` stdio entry in `~/.t3/userdata/settings.json` (respecting
   `T3CODE_HOME`), keeping unrelated settings and permissions untouched.

@@ -58,15 +58,10 @@ private let focusedFieldLock = NSLock()
 public func focusedField(pid: pid_t? = nil) -> FocusedField? {
     focusedFieldLock.lock()
     defer { focusedFieldLock.unlock() }
-    guard AXIsProcessTrusted() else { return nil }
-    let app: AXUIElement
-    if let pid {
-        app = AXUIElementCreateApplication(pid)
-    } else if let front = NSWorkspace.shared.frontmostApplication {
-        app = AXUIElementCreateApplication(front.processIdentifier)
-    } else {
-        return nil
-    }
+    guard let pid = pid ?? NSWorkspace.shared.frontmostApplication?.processIdentifier,
+        AccessibilityAccess.isGranted(pid: pid)
+    else { return nil }
+    let app = AXUIElementCreateApplication(pid)
     var focused: CFTypeRef?
     guard AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused) == .success,
         let focused, CFGetTypeID(focused) == AXUIElementGetTypeID()

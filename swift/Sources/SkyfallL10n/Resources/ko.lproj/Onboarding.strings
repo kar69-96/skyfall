@@ -113,7 +113,7 @@
 "permissions.title" = "접근 허용";
 "permissions.detail" = "화면을 읽으려면 손쉬운 사용과 화면 기록 권한이 필요합니다. 마이크는 선택 사항이며, 대신 글로 요청할 수 있습니다.";
 "permissions.accessibility" = "손쉬운 사용";
-"permissions.accessibility.split" = "‘시스템 및 앱 보호 기능 오버라이드’에서 +를 클릭하고 Skyfall을 선택하세요. macOS가 접근 범위를 물으면 ‘시스템 보호 기능 오버라이드’를 선택하세요. 그런 다음 모든 항목 옆의 ‘확인’을 클릭하고 ‘허용’을 클릭하세요. 일부 앱에만 접근을 허용하면 충분하지 않습니다.";
+"permissions.accessibility.split" = "‘시스템 및 앱 보호 기능 오버라이드’에서 +를 클릭하고 Skyfall을 선택하세요. macOS가 접근 범위를 물으면 Skyfall이 제어할 앱만 선택하거나, 모든 앱에 대해 ‘시스템 보호 기능 오버라이드’를 선택하세요. 나중에 같은 곳에서 앱을 더 추가할 수 있으며, 빠진 앱이 있으면 Skyfall이 알려 줍니다.";
 "permissions.accessibility.standard" = "macOS에서는 ‘기기 제어 및 데이터 접근’(Device Control and Data Access)으로 표시됩니다. 여기에서 Skyfall을 켜세요. 목록에 없으면 +를 클릭하고 Skyfall.app을 추가하세요. 켜져 있는데 인식되지 않으면 −로 제거한 다음 다시 추가하세요.";
 "permissions.screen" = "화면 기록";
 "permissions.screen.steps" = "‘화면 및 시스템 오디오 녹음’에서 Skyfall을 켠 다음(목록에 없으면 +를 클릭하고 Skyfall.app 추가) 다시 실행하세요.";
