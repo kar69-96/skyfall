@@ -2473,7 +2473,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if let next { submitRequest(next) }
     }
 
+    /// End a request as failed, and keep why in the local action log: a
+    /// request that never acted leaves no other trace there.
     private func fail(_ active: ActiveRequest, _ message: String) {
+        actionLog.record(ActionLogEntry(
+            request: active.loggedText, action: "Fail",
+            app: active.withLock { $0.expectedAppName } ?? withLock { currentTarget?.appName },
+            result: message
+        ))
         finish(active, .failed, events: [.error(message)])
     }
 
