@@ -91,6 +91,18 @@ public func routePrompt(_ route: Route, task: String, summary: String) -> String
     return text
 }
 
+/// The turn that asks which app a request needs when the app in front is one
+/// Skyfall may not control.
+public func appNeededPrompt(task: String, frontApp: String?) -> String {
+    var text = "<|turn>system\n"
+    text += "You pick the Mac app a Skyfall request should be done in.\n"
+    if let frontApp { text += "Frontmost app: \(frontApp). Skyfall cannot work in it.\n" }
+    text += "Request: \(task)\n"
+    text += "Reply with the name of the app the request is meant for, or none when it needs no app. Nothing else.\n"
+    text += "<turn|>\n"
+    return text
+}
+
 /// The router's system+user turns. `suffixText` (Cascade.swift) adds the
 /// assistant-open and the request, identical to the element-decision shape.
 public func routerPrefixText(appName: String?, summary: String, useLetters: Bool) -> String {
