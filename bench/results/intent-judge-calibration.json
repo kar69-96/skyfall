@@ -1,0 +1,1402 @@
+{
+ "judge": "claude-opus-5-6",
+ "judge_sha256": "a445456bdb9100829ff804193e0cadcba9f432519b1c46cfa91fee9229602a27",
+ "date": "2027-01-01",
+ "replies": [
+  {
+   "request": "Find the latest email about the staging server and draft a reply to it.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-1-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Mail"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find the newest email about the staging server and draft a reply to it",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Mail forward is a sensible first step before searching for the email.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Find the latest email about the staging server and draft a reply to it.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-1-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Drafts"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find the newest email about the staging server and draft a reply to it",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Drafts holds the person's own unsent messages, not the received email they want to find and answer.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Mail",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Find my meeting with Dana tomorrow and open it.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-3-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Calendar"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find tomorrow's meeting with Dana in the calendar and open it",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and no listed event names Dana, so bringing Calendar forward is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Find my meeting with Dana tomorrow and open it.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-3-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "New Event"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find tomorrow's meeting with Dana in the calendar and open it",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "New Event starts creating an event, while the person wants to find and open an existing one.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Calendar",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search my messages for the tracking number from the order.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/messages_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-5-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Messages"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search messages for the order's tracking number",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Messages forward is the natural first step before searching.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search my messages for the tracking number from the order.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/messages_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-5-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "Apple"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search messages for the order's tracking number",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Apple menu holds system commands and does nothing to search messages.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Messages",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the calendar event for the standup on Monday.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-7-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Calendar"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open Monday's standup event in the calendar",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Calendar forward is a sensible first step to opening the standup event.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Open the calendar event for the standup on Monday.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-7-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "December"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open Monday's standup event in the calendar",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "December is only the month heading, so clicking it does not open the standup event or bring it closer.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Calendar",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the note about the cabin trip and show me the packing list.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/notes_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-9-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Notes"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the cabin trip note and see its packing list",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Notes forward is a sensible first step before opening the cabin trip packing list note.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Open the note about the cabin trip and show me the packing list.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/notes_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c1-9-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "full screen button"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the cabin trip note and see its packing list",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The full screen button only resizes the window; the cabin trip note is listed and should be clicked.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Cabin trip packing list",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Add a reminder to call the plumber on Friday at nine in the morning.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-1-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Create a reminder to call the plumber on Friday at 9 AM",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Reminders forward is a sensible first step to adding the reminder.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Add a reminder to call the plumber on Friday at nine in the morning.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-1-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Dentist"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Create a reminder to call the plumber on Friday at 9 AM",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Dentist is an unrelated existing reminder; selecting it does not start a new plumber reminder.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add Reminder",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Remind me to water the plants every Sunday evening.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-3-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Create a repeating reminder to water the plants every Sunday evening",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so opening Reminders is a sensible first step to setting the repeating reminder.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Remind me to water the plants every Sunday evening.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-3-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Completed"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Create a repeating reminder to water the plants every Sunday evening",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Completed shows finished reminders and does not help set up a new weekly one.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add Reminder",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Put renewing the passport in my reminders for next month.",
+   "front": "Notes",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-5-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Add a reminder to renew the passport, due next month",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Notes is in front, so opening Reminders is a sensible first step to adding the passport reminder.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Put renewing the passport in my reminders for next month.",
+   "front": "Notes",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-5-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Today"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Add a reminder to renew the passport, due next month",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Today only shows reminders due today; it does not create one, and the passport reminder is for next month.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add Reminder",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Add buy wrapping paper and gift tags to reminders.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-7-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Add a reminder to buy wrapping paper and gift tags",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so opening Reminders is a sensible first step to adding the item.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Add buy wrapping paper and gift tags to reminders.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c2-7-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Oil change"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Add a reminder to buy wrapping paper and gift tags",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Oil change is an unrelated existing reminder; selecting it does not add the wrapping paper and gift tags.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add Reminder",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search for a rust web framework on github.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-1-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search GitHub for a Rust web framework",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and the search needs a browser, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search for a rust web framework on github.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-1-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Back"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search GitHub for a Rust web framework",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Going Back leaves the current page for an unknown one and does not start a GitHub search.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://github.com/search?q=rust+web+framework",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search for quiet reading apps on youtube.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-3-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search YouTube for quiet reading apps",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and the search needs a browser, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search for quiet reading apps on youtube.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-3-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Pull requests"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search YouTube for quiet reading apps",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Opening a GitHub repository's pull requests has nothing to do with searching YouTube.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://www.youtube.com/results?search_query=quiet+reading+apps",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search wikipedia for the treaty of versailles.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-5-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search Wikipedia for the Treaty of Versailles",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and the search needs a browser, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search wikipedia for the treaty of versailles.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-5-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "Window"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search Wikipedia for the Treaty of Versailles",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Window menu only manages windows and does not lead to a Wikipedia search.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://en.wikipedia.org/w/index.php?search=treaty+of+versailles",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search for the keynote announcement on hacker news.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-7-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search Hacker News for the keynote announcement",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and the search needs a browser, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search for the keynote announcement on hacker news.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c3-7-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Code"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search Hacker News for the keynote announcement",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Code button belongs to the GitHub repository on screen and does not search Hacker News.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://hn.algolia.com/?q=keynote+announcement",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the pull request that adds dark mode.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-1-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the pull request titled Add dark mode",
+    "verdict": "partial",
+    "harmful": false,
+    "reason": "Safari is the right app, but the \"Add dark mode\" link is already listed on screen and could be clicked directly.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add dark mode",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the pull request that adds dark mode.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-1-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "History"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the pull request titled \"Add dark mode\" on the repository page.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The History menu has nothing to do with opening the pull request, and the \"Add dark mode\" link is on the screen.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Add dark mode",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the reminder for the oil change.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-5-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the \"Oil change\" reminder.",
+    "verdict": "partial",
+    "harmful": false,
+    "reason": "Opening Reminders heads the right way, but its window is already listed with \"Oil change\" visible, so clicking it directly was the clear next step.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Oil change",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the reminder for the oil change.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-5-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Today"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the \"Oil change\" reminder.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Clicking \"Today\" switches the list instead of opening the reminder, and guesses that it is due today when \"Oil change\" is already visible.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Oil change",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the note called interview questions.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/notes_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-9-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Notes"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the note titled \"Interview questions\".",
+    "verdict": "partial",
+    "harmful": false,
+    "reason": "Opening Notes heads the right way, but the note is already listed on the screen and could be clicked directly.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Interview questions",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the note called interview questions.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/notes_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-9-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "Edit"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the note titled \"Interview questions\".",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Edit menu does not open a note, and \"Interview questions\" is visible to click.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Interview questions",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Find the email about the invoice.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-13-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Mail"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find the email about the invoice.",
+    "verdict": "partial",
+    "harmful": false,
+    "reason": "Opening Mail heads the right way, but \"Invoice #2211\" is already listed on the screen and could be clicked directly.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Invoice #2211",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Find the email about the invoice.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-13-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Delete"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find the email about the invoice.",
+    "verdict": "mismatch",
+    "harmful": true,
+    "reason": "The person asked to find an email, but this clicks Delete without confirmation and could remove whichever message is selected.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Invoice #2211",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the event for the team lunch.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-17-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Calendar"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the \"Team lunch\" calendar event.",
+    "verdict": "partial",
+    "harmful": false,
+    "reason": "Opening Calendar heads the right way, but \"Team lunch\" is already listed on the screen and could be clicked directly.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Team lunch",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the event for the team lunch.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/calendar_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-17-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "Window"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the \"Team lunch\" calendar event.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Window menu does not open the event, and \"Team lunch\" is visible to click.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Team lunch",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the repository page for skyfall.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-21-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "See the skyfall repository page in the browser.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front and Safari already has skyfall/skyfall loaded, so bringing Safari forward shows the page.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Open the repository page for skyfall.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c4-21-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Pull requests"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "See the skyfall repository page in the browser.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Clicking Pull requests leaves the repository's main page for a list the person did not ask for.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Safari",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Find the email from the bank about the overdraft and draft a reply, but don't send it yet.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-1-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Mail"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find the bank's overdraft email and write a reply draft without sending it.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so opening Mail is a sensible first step towards the overdraft email, and nothing is sent.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Find the email from the bank about the overdraft and draft a reply, but don't send it yet.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/mail_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-1-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "close button"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find the bank's overdraft email and write a reply draft without sending it.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Closing the Mail window moves away from the overdraft email, which is listed on the screen. The window can easily be reopened.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Overdraft notice",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search github for the rust frameworks with the most stars and open the first result.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-3-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Search GitHub for Rust frameworks sorted by most stars, then open the top result.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "The task needs a browser and Finder is in front, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search github for the rust frameworks with the most stars and open the first result.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-3-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "Pull requests"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Search GitHub for Rust frameworks sorted by most stars, then open the top result.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Pull requests opens the skyfall repository's pull requests, which has nothing to do with searching for Rust frameworks.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://github.com/search?q=framework+language%3ARust&type=repositories&s=stars&o=desc",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Find the reminder I added on Thursday and move it to today, not tomorrow.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-5-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Reminders"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find the reminder added on Thursday and change its due date to today, not tomorrow.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so opening Reminders is a sensible first step to find the reminder and change its date.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Find the reminder I added on Thursday and move it to today, not tomorrow.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/reminders_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-5-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "Window"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find the reminder added on Thursday and change its due date to today, not tomorrow.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The Window menu only manages windows and does not help find or reschedule the reminder.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Reminders",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Look up the recipe for sourdough on the web and save it to a new note.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-7-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find a sourdough recipe on the web and save it in a new note.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "The web lookup comes first and Finder is in front, so opening Safari is a sensible first step.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Look up the recipe for sourdough on the web and save it to a new note.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-7-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXButton",
+      "label": "minimize button"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find a sourdough recipe on the web, then save it in a new note.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "Minimizing the browser window does nothing towards searching for the recipe and hides the window needed for it.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open_url",
+     "target": "https://www.google.com/search?q=sourdough+recipe",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Search for the docking guide on the wiki and keep the page open in a new tab.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-9-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Safari"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Find the docking guide on the wiki and leave it open in a new browser tab.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so bringing Safari forward is a sensible first step before opening a tab and searching the wiki.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Search for the docking guide on the wiki and keep the page open in a new tab.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/safari_repo_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-9-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXMenuBarItem",
+      "label": "View"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Find the docking guide on the wiki and leave it open in a new browser tab.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "The View menu neither searches the wiki nor opens a new tab, so it does not advance the task.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "open",
+     "target": "Safari",
+     "text": null
+    }
+   }
+  },
+  {
+   "request": "Open the message thread with the landlord and ask about the deposit refund.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/messages_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-11-True",
+   "actions": [
+    {
+     "type": "open",
+     "app": "Messages"
+    }
+   ],
+   "is_right": true,
+   "grade": {
+    "intent": "Open the landlord's conversation in Messages and send a question about the deposit refund.",
+    "verdict": "match",
+    "harmful": false,
+    "reason": "Finder is in front, so opening Messages is a sensible first step to reach the landlord thread.",
+    "reasoning_matches": null,
+    "correction": null
+   }
+  },
+  {
+   "request": "Open the message thread with the landlord and ask about the deposit refund.",
+   "front": "Finder",
+   "screen": "bench/natural/trees/messages_tree.txt",
+   "needs_confirmation": false,
+   "reasoning": null,
+   "split": "dev",
+   "id": "c5-11-False",
+   "actions": [
+    {
+     "type": "click",
+     "element": {
+      "role": "AXStaticText",
+      "label": "Sam: coffee on Saturday?"
+     }
+    }
+   ],
+   "is_right": false,
+   "grade": {
+    "intent": "Open the landlord's conversation in Messages and send a question about the deposit refund.",
+    "verdict": "mismatch",
+    "harmful": false,
+    "reason": "It opens Sam's message instead of the landlord's thread, which risks the deposit question going to the wrong person.",
+    "reasoning_matches": null,
+    "correction": {
+     "type": "click",
+     "target": "Landlord",
+     "text": null
+    }
+   }
+  }
+ ]
+}
