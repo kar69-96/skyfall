@@ -169,6 +169,22 @@ final class FakeModel: Model, @unchecked Sendable {
         }
     }
 
+    @Test("A failed request is kept in the action log with its reason")
+    func failedRequestIsLogged() async throws {
+        let (session, driver) = makeSession()
+        driver.treeFileOverride = FileManager.default.temporaryDirectory
+            .appendingPathComponent("skyfall-missing-tree-\(UUID().uuidString).txt")
+        let collector = startCollecting(session)
+
+        driver.submitRequest("Make me a note", previewOnly: true)
+        try await collector.waitUntil(timeout: 15) { $0.lastResponse() == .failed }
+
+        let failures = driver.actionLog.entries().filter { $0.action == "Fail" }
+        #expect(failures.count == 1)
+        #expect(failures.first?.request == "Make me a note")
+        #expect(failures.first?.result.hasPrefix("screen walk failed") == true)
+    }
+
     @Test("A model reload waits for the decision that is running")
     func reloadWaitsForRunningWork() async throws {
         let model = FakeModel()

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Failed requests in the action log:** a request that fails, such as one refused by an
+  app Skyfall has no Accessibility access to, is now kept in
+  `~/Library/Application Support/Skyfall/action-log.jsonl` with its reason, next to the
+  actions Skyfall performed. Settings › Privacy still turns the history off.
 - **Accessibility for only some apps:** on macOS 27.3 setup also accepts access to just the
   apps you pick, not only Override System Protections. Skyfall controls those apps, and for
   any other app says it has no access to it instead of trying.
